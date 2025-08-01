@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+<h1 class="mb-4">My Expenses</h1>
+<form th:action="@{/add}" method="post" th:object="${expense}" class="mb-4 row g-2">
+    <div class="col-md-3">
+        <input type="text" th:field="*{title}" class="form-control" placeholder="Title" required>
+    </div>
+    <div class="col-md-2">
+        <input type="number" step="0.01" th:field="*{amount}" class="form-control" placeholder="Amount" required>
+    </div>
+    <div class="col-md-3">
+        <input type="text" th:field="*{category}" class="form-control" placeholder="Category" required>
+    </div>
+    <div class="col-md-2">
+        <input type="date" th:field="*{date}" class="form-control" required>
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary" type="submit">Add</button>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Amount</th>
+        <th>Category</th>
+        <th>Date</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="expense : ${expenses}">
+        <td th:text="${expense.title}"></td>
+        <td th:text="${expense.amount}"></td>
+        <td th:text="${expense.category}"></td>
+        <td th:text="${expense.date}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<a class="btn btn-success" href="/report">View Report</a>
+</body>
+</html>
