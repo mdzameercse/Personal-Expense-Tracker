@@ -48,7 +48,7 @@ public class ExpenseController {
                 .collect(Collectors.groupingBy(Expense::getCategory, Collectors.summingDouble(Expense::getAmount)));
         model.addAttribute("categoryTotals", categoryTotals);
 
-        // ✅ Prepare lists for labels and data
+        //  Prepare lists for labels and data
         List<String> labels = new ArrayList<>(categoryTotals.keySet());
         List<Double> data = new ArrayList<>(categoryTotals.values());
         model.addAttribute("labels", labels);
